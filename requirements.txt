@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+sqlalchemy
+asyncpg
+python-dotenv
+pydantic
+aioboto3
+boto3
+openai<1.0
+pgvector
