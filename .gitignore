@@ -38,6 +38,12 @@ lerna-debug.log*
 .env.production.local
 .env.local
 
+# Python virtual environments
+.venv/
+venv/
+env/
+ENV/
+
 # temp directory
 .temp
 .tmp
