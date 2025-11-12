@@ -2,9 +2,16 @@ from typing import TypedDict, List
 from langchain_core.messages import HumanMessage
 from langchain_openai import ChatOpenAI
 from langgraph.graph import StateGraph, START, END
-from dotenv import load_dotenv # used to store secret stuff like API keys or configuration values
+from dotenv import load_dotenv
+import os
 
+# Load environment variables from .env file
 load_dotenv()
+
+# Example: print any environment variable you need
+print("OPENAI_API_KEY =", os.getenv("OPENAI_API_KEY"))
+# or print all env vars (for debugging only)
+# print(os.environ)
 
 class AgentState(TypedDict):
     messages: List[HumanMessage]
@@ -19,7 +26,8 @@ def process(state: AgentState) -> AgentState:
 graph = StateGraph(AgentState)
 graph.add_node("process", process)
 graph.add_edge(START, "process")
-graph.add_edge("process", END) 
+graph.add_edge("process", END)
+
 agent = graph.compile()
 
 user_input = input("Enter: ")
