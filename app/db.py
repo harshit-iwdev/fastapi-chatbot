@@ -16,7 +16,7 @@ async def init_db():
     async with engine.begin() as conn:
         # Create extension first
         await conn.execute(text("CREATE EXTENSION IF NOT EXISTS vector;"))
-        
+        print("Vector extension created")
         # Create table
         await conn.execute(text("""
             CREATE TABLE IF NOT EXISTS knowledge_base (
