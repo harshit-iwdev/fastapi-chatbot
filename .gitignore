@@ -37,6 +37,7 @@ lerna-debug.log*
 .env.test.local
 .env.production.local
 .env.local
+.env.sample
 
 # Python virtual environments
 .venv/
